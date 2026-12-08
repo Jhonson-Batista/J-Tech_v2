@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using JTech.Domain.Core;
+﻿using JTech.Domain.Core;
 using JTech.Infrastructure.Context;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace JTech.Infrastructure.Core

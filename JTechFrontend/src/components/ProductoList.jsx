@@ -92,31 +92,31 @@ function ProductoList() {
     return (
         <div className="content-card">
             <h2>Productos</h2>
-            <input placeholder="Nombre" value={nombre} onChange={e => setNombre(e.target.value)} />
-            <input placeholder="IMEI" value={imei} onChange={e => setImei(e.target.value)} />
-            <input placeholder="Precio" value={precio} onChange={e => setPrecio(e.target.value)} />
-            <input placeholder="Stock" value={stock} onChange={e => setStock(e.target.value)} />
-            <input placeholder="Meses Garantía" value={mesGarantia} onChange={e => setMesGarantia(e.target.value)} />
-            <select value={marcaId} onChange={e => setMarcaId(e.target.value)}>
+            <input data-testid="producto-nombre" placeholder="Nombre" value={nombre} onChange={e => setNombre(e.target.value)} />
+            <input data-testid="producto-imei" placeholder="IMEI" value={imei} onChange={e => setImei(e.target.value)} />
+            <input data-testid="producto-precio" placeholder="Precio" value={precio} onChange={e => setPrecio(e.target.value)} />
+            <input data-testid="producto-stock" placeholder="Stock" value={stock} onChange={e => setStock(e.target.value)} />
+            <input data-testid="producto-garantia" placeholder="Meses Garantía" value={mesGarantia} onChange={e => setMesGarantia(e.target.value)} />
+            <select data-testid="producto-marca" value={marcaId} onChange={e => setMarcaId(e.target.value)}>
                 <option value="">Selecciona Marca</option>
                 {marcas.map(m => <option key={m.id} value={m.id}>{m.nombre}</option>)}
             </select>
-            <button onClick={guardar} disabled={guardando}>
+            <button data-testid="producto-guardar" onClick={guardar} disabled={guardando}>
                 {guardando ? 'Guardando...' : editId ? 'Actualizar' : 'Guardar'}
             </button>
             {editId && (
-                <button onClick={cancelarEdicion} className="btn-cancelar" style={{ marginLeft: '8px' }}>
+                <button data-testid="producto-cancelar" onClick={cancelarEdicion} className="btn-cancelar" style={{ marginLeft: '8px' }}>
                     Cancelar
                 </button>
             )}
-            {error && <p style={{ color: '#FB7185' }}>{error}</p>}
-            <table border="1">
+            {error && <p data-testid="producto-error" style={{ color: '#FB7185' }}>{error}</p>}
+            <table data-testid="producto-tabla" border="1">
                 <thead>
                     <tr><th>Id</th><th>Nombre</th><th>IMEI</th><th>Precio</th><th>Stock</th><th>Garantía</th><th>Acciones</th></tr>
                 </thead>
                 <tbody>
                     {productos.map(p => (
-                        <tr key={p.id}>
+                        <tr key={p.id} data-testid="producto-fila">
                             <td>{p.id}</td>
                             <td>{p.nombre}</td>
                             <td>{p.imei}</td>
@@ -124,8 +124,8 @@ function ProductoList() {
                             <td>{p.stock}</td>
                             <td>{p.mesGarantia}</td>
                             <td>
-                                <button className="btn-editar" onClick={() => editar(p)}>Editar</button>
-                                <button onClick={() => eliminar(p.id, p.nombre)}>Eliminar</button>
+                                <button data-testid="producto-editar" className="btn-editar" onClick={() => editar(p)}>Editar</button>
+                                <button data-testid="producto-eliminar" onClick={() => eliminar(p.id, p.nombre)}>Eliminar</button>
                             </td>
                         </tr>
                     ))}

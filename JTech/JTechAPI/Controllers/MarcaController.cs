@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using JTech.Application.Contract;
+﻿using JTech.Application.Contract;
 using JTech.Application.Dtos.Marca;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace JTechAPI.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class MarcaController : ControllerBase

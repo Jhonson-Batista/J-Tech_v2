@@ -11,6 +11,6 @@ namespace JTech.Domain.Entities
         public int MesGarantia { get; set; }
 
         public int MarcaId { get; set; }
-        public Marca Marca { get; set; }    
+        public Marca Marca { get; set; }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using JTech.Domain.Entities;
-using JTech.Infrastructure.Interfaces;
-using JTech.Infrastructure.Core;
 using JTech.Infrastructure.Context;
+using JTech.Infrastructure.Core;
+using JTech.Infrastructure.Interfaces;
 
 
 namespace JTech.Infrastructure.Repositories

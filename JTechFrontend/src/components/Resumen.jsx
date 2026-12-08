@@ -38,7 +38,7 @@ function Resumen({ irA }) {
     const maxCantidad = Math.max(1, ...porMarca.map(m => m.cantidad))
 
     return (
-        <div className="content-card">
+        <div className="content-card" data-testid="resumen">
             <h2>Resumen</h2>
 
             <div className="acciones-rapidas">
@@ -53,17 +53,17 @@ function Resumen({ irA }) {
             <div className="stats-grid">
                 <div className="stat-card">
                     <span className="stat-icono"></span>
-                    <span className="stat-valor">{marcas.length}</span>
+                    <span className="stat-valor" data-testid="resumen-total-marcas">{marcas.length}</span>
                     <span className="stat-label">Marcas registradas</span>
                 </div>
                 <div className="stat-card">
                     <span className="stat-icono"></span>
-                    <span className="stat-valor">{productos.length}</span>
+                    <span className="stat-valor" data-testid="resumen-total-productos">{productos.length}</span>
                     <span className="stat-label">Productos registrados</span>
                 </div>
                 <div className="stat-card">
                     <span className="stat-icono"></span>
-                    <span className="stat-valor">{totalUnidades}</span>
+                    <span className="stat-valor" data-testid="resumen-total-unidades">{totalUnidades}</span>
                     <span className="stat-label">Unidades en stock</span>
                 </div>
                 <div className="stat-card">
@@ -88,11 +88,11 @@ function Resumen({ irA }) {
                     ))}
                 </div>
 
-                <div className="panel">
+                <div className="panel" data-testid="resumen-stock-bajo">
                     <h3>Stock bajo (menos de 3 unidades)</h3>
                     {stockBajo.length === 0 && <p className="vacio">Todo el inventario tiene stock saludable.</p>}
                     {stockBajo.map(p => (
-                        <div key={p.id} className="alerta-fila">
+                        <div key={p.id} className="alerta-fila" data-testid="resumen-stock-bajo-item">
                             <span>{p.nombre}</span>
                             <span className="alerta-badge">{p.stock} unid.</span>
                         </div>

@@ -8,7 +8,7 @@ namespace JTech.Application.Dtos.Producto
         public string Nombre { get; set; }
 
         [Required(ErrorMessage = "El IMEI es requerido")]
-        [StringLength(15, MinimumLength = 15, ErrorMessage = "El IMEI debe tener 15 dígitos")]
+        [RegularExpression(@"^\d{15}$", ErrorMessage = "El IMEI debe tener 15 dígitos")]
         public string IMEI { get; set; }
 
         [Required(ErrorMessage = "El precio es requerido")]

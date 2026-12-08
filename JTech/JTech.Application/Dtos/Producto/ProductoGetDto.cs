@@ -1,8 +1,6 @@
-﻿using JTech.Application.Dtos;
-
-namespace JTech.Application.Dtos.Producto
+﻿namespace JTech.Application.Dtos.Producto
 {
-    public class ProductoGetDto : DtoBase   
+    public class ProductoGetDto : DtoBase
     {
         public string Nombre { get; set; }
         public string IMEI { get; set; }
